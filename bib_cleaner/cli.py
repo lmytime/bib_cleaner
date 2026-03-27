@@ -66,6 +66,7 @@ def main():
     print(
         f"Removed {delta} lines ({delta_citations} citations) from {bib_file} with {pct_change:.2f}%  ({pct_change_citations:.2f}%) reduction!"
     )
+    print(f"Kept {used_bibs} citations in {args.outputbib[0]}")
     print(f"New citations were saved in : {args.outputbib[0]}")
     return 0
 
