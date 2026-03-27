@@ -41,6 +41,15 @@ def test_tex_to_tags(tex_contents):
     assert "citation" in found_citations
     # end with underscore
     assert "1citation_" in found_citations
+    # natbib-style cite commands
+    natbib_tex = ["tests/data/contents_natbib.tex"]
+    natbib_citations = bib_cleaner.tex_to_tags(natbib_tex)
+    assert "citation1" in natbib_citations
+    assert "citation2" in natbib_citations
+    assert "citation3" in natbib_citations
+    assert "citation4" in natbib_citations
+    assert "citation5" in natbib_citations
+    assert "citation" in natbib_citations
 
 
 def test_get_minimal_bib(master_bib, tex_contents):

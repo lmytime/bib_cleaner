@@ -6,7 +6,8 @@ def tex_to_tags(tex_files):
     """Extract tags from TeX files.
 
     Given a list of TeX files, extract the citation tags which are contained in
-    ``\cite{}``. Split multiple citations (e.g. ``\cite{A, B}``) into
+    ``\cite{}``-style commands (e.g. ``\citep{}``, ``\citet{}``,
+    ``\citealt{}``). Split multiple citations (e.g. ``\cite{A, B}``) into
     individual tags (A, B).
 
     Parameters
@@ -36,8 +37,9 @@ def tex_to_tags(tex_files):
     for a_file in tex_files:
         with open(a_file, encoding="utf-8") as f:
             contents = f.read()
-        all_csv_tags += list(set(re.findall(r"\\cite{[A-Za-z0-9 ,\-_]+}", contents)))
-    all_csv_tags = [a_name[6:-1] for a_name in all_csv_tags]
+        all_csv_tags += list(
+            set(re.findall(r"\\cite[a-zA-Z]*\*?\{([A-Za-z0-9 ,\-_]+)\}", contents))
+        )
 
     all_tags = []
     for each_csv in all_csv_tags:
