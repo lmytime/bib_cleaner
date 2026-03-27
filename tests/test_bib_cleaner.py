@@ -2,8 +2,12 @@
 
 """Tests for `bib_cleaner` package."""
 
+import io
+from contextlib import redirect_stdout
+
 import pytest
 from bib_cleaner import bib_cleaner
+from bib_cleaner import cli
 
 
 @pytest.fixture
@@ -77,3 +81,23 @@ def test_get_minimal_bib(master_bib, tex_contents):
     unused_tags = list(set(all_tags) - set(new_tags))
     for each in unused_tags:
         assert each not in cont
+
+
+def test_cli_reports_kept_citations(monkeypatch, tmp_path):
+    output_bib = tmp_path / "new_cli_test.bib"
+    test_argv = [
+        "bib_cleaner",
+        "tests/data/master.bib",
+        "-t",
+        "tests/data/contents.tex",
+        "-o",
+        str(output_bib),
+    ]
+    monkeypatch.setattr("sys.argv", test_argv)
+
+    out = io.StringIO()
+    with redirect_stdout(out):
+        ret = cli.main()
+
+    assert ret == 0
+    assert f"Kept 12 citations in {output_bib}" in out.getvalue()
